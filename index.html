@@ -1,0 +1,20 @@
+< !DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<style>body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:#222;}.calc{background:#333;padding:20px;border-radius:10px;box-shadow:0 0 20px #000;width:300px;}.disp{background:#000;color:#0f0;padding:15px;font-size:2em;text-align:right;margin-bottom:10px;border-radius:5px;min-height:60px;}.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}button{font-size:1.5em;padding:20px;border:none;border-radius:8px;cursor:pointer;} .num{background:#555;color:white;}.op{background:#ff9500;color:white;}.eq{background:#0a0;color:white;}.cl{background:#f33;color:white;}</style>
+</head>
+<body>
+<div class="calc">
+<div class="disp" id="d">0</div>
+<div class="btns">
+<button class="cl" onclick="c()">C</button><button onclick="a('(')">(</button><button onclick="a(')'))">)</button><button class="op" onclick="a('/')">/</button>
+<button class="num" onclick="a('7')">7</button><button class="num" onclick="a('8')">8</button><button class="num" onclick="a('9')">9</button><button class="op" onclick="a('*')">*</button>
+<button class="num" onclick="a('4')">4</button><button class="num" onclick="a('5')">5</button><button class="num" onclick="a('6')">6</button><button class="op" onclick="a('-')">-</button>
+<button class="num" onclick="a('1')">1</button><button class="num" onclick="a('2')">2</button><button class="num" onclick="a('3')">3</button><button class="op" onclick="a('+')">+</button>
+<button class="num" onclick="a('0')">0</button><button onclick="a('.')">.</button><button class="eq" onclick="calc()">=</button><button onclick="a('%')">%</button>
+</div>
+</div>
+<script>let d=document.getElementById('d'),cur='0';function u(){d.textContent=cur;}function a(v){if(cur==='0'&&v!=='.')cur=v;else cur+=v;u();}function c(){cur='0';u();}function calc(){try{cur=eval(cur).toString();}catch{e='Error';}u();}u();</script>
+</body>
+</html>
